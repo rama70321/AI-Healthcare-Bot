@@ -1,0 +1,133 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef6ff;
+    color: #263445;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 750px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 70, 130, 0.12);
+    overflow: hidden;
+}
+
+.header {
+    background: #087dbb;
+    color: white;
+    text-align: center;
+    padding: 28px 20px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 14px;
+}
+
+.chat-area {
+    padding: 30px;
+    min-height: 260px;
+}
+
+.chat-area h2 {
+    color: #087dbb;
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    line-height: 1.6;
+}
+
+.user-message {
+    background: #e1f1ff;
+    border-left: 4px solid #168bd0;
+}
+
+.bot-message {
+    background: #e6f8ee;
+    border-left: 4px solid #20a56b;
+}
+
+.chat-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.chat-form input:focus {
+    border-color: #087dbb;
+}
+
+.chat-form button {
+    padding: 14px 25px;
+    background: #087dbb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.chat-form button:hover {
+    background: #056394;
+}
+
+.disclaimer {
+    background: #fff8e6;
+    color: #725b24;
+    padding: 18px 25px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.footer {
+    text-align: center;
+    padding: 15px;
+    color: #718096;
+    font-size: 12px;
+}
+
+@media (max-width: 500px) {
+    .chat-area {
+        padding: 20px;
+    }
+
+    .chat-form {
+        flex-direction: column;
+    }
+
+    .chat-form button {
+        width: 100%;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+}

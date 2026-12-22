@@ -1,0 +1,94 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Healthcare Bot</title>
+
+    <link rel="stylesheet"
+          href="{% static 'chatbot/css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>AI Healthcare Bot</h1>
+            <a href="{% url 'logout' %}">
+    <button type="button">Logout</button>
+</a>
+            <p>Your Personal Healthcare Information Assistant</p>
+        </div>
+
+        <div class="chat-area">
+
+            <h2>Chat with Healthcare Bot</h2>
+
+            <form method="POST" class="chat-form">
+                {% csrf_token %}
+
+                <input
+                    type="text"
+                    name="message"
+                    placeholder="Ask your healthcare question..."
+                    required
+                >
+
+                <button type="submit">Send</button>
+            </form>
+
+            {% if user_message %}
+                <div class="message user-message">
+                    <strong>You:</strong>
+                    <p>{{ user_message }}</p>
+                </div>
+
+                <div class="message bot-message">
+                    <strong>Healthcare Bot:</strong>
+                    <p>{{ bot_response }}</p>
+                </div>
+            {% endif %}
+
+        </div>
+        <!-- Chat History Section -->
+<div class="chat-area">
+    <h2>Chat History</h2>
+
+    {% for chat in chat_history %}
+        <div class="message user-message">
+            <strong>You:</strong>
+            <p>{{ chat.user_message }}</p>
+        </div>
+
+        <div class="message bot-message">
+            <strong>Healthcare Bot:</strong>
+            <p>{{ chat.bot_response }}</p>
+        </div>
+
+        <small>{{ chat.created_at }}</small>
+
+    {% empty %}
+        <p>No chat history available.</p>
+    {% endfor %}
+</div>
+
+        <div class="disclaimer">
+            <strong>Medical Disclaimer:</strong>
+            This chatbot provides general health information only.
+            It does not provide medical diagnosis or treatment.
+            Please consult a qualified healthcare professional.
+            For emergencies, contact local emergency services.
+        </div>
+
+        <div class="footer">
+            AI Healthcare Bot System | Developed using Python and Django
+        </div>
+
+    </div>
+
+</body>
+</html>
